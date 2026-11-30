@@ -192,6 +192,9 @@ TOP_VIDEOS = [
 # (see tools/make_images.py). "note" quotes her on-screen text or caption, or
 # plainly describes the cover frame. Never call these brands clients.
 PRODUCT_VIDEOS = [
+    {"id": "7707473266457283854", "title": "Mature skin care system", "tag": "Skin care",
+     "note": "Opening line: “I’m sorry to be the one to tell you this, but if you already bought Frøya’s Complete System for Mature Skin, you paid too much.”",
+     "alt": "Cover frame from Trish's Frøya Organics skin care video"},
     {"id": "7690644146540776734", "title": "Zinc supplement", "tag": "Supplements",
      "note": "Hook: “POV: is taking zinc really doing anything???”",
      "alt": "Cover frame: Trish holds up a bottle of zinc supplements in her kitchen"},
@@ -211,7 +214,7 @@ PRODUCT_VIDEOS = [
      "note": "Unboxing-style demo: the stick pack, the box and the glass.",
      "alt": "Cover frame: Trish holds up a hydration drink stick pack beside its box"},
 ]
-HOME_VIDEO_IDS = ["7690644146540776734", "7689506559583472927", "7691470090906193182", "7689485389450497311"]
+HOME_VIDEO_IDS = ["7707473266457283854", "7690644146540776734", "7689506559583472927", "7691470090906193182"]
 
 # Not a product video: its caption is "#jesuschrist #christiantiktok #coffee"
 # (TikTok oEmbed, 2026-10-01). Shown on the portfolio in its own small
