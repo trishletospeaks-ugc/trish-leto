@@ -191,7 +191,14 @@ TOP_VIDEOS = [
 # Her own recent product videos. Cover frames come from TikTok's public oEmbed
 # (see tools/make_images.py). "note" quotes her on-screen text or caption, or
 # plainly describes the cover frame. Never call these brands clients.
+# 7707473266457283854 (posted 2026-11-12): oEmbed no longer returns thumbnails,
+# so its cover came from the video page's own data on 2026-12-10. Its note is
+# the cover's on-screen text; its title follows the product it links to,
+# "The Complete System for Mature Women's Skin" by Frøya Organics.
 PRODUCT_VIDEOS = [
+    {"id": "7707473266457283854", "title": "Mature skin care system", "tag": "Skin care",
+     "note": "Hook: “How you’re REALLY supposed to use this”",
+     "alt": "Cover frame: Trish holds up a box of Frøya Organics skin care jars under the words “How you’re REALLY supposed to use this”"},
     {"id": "7690644146540776734", "title": "Zinc supplement", "tag": "Supplements",
      "note": "Hook: “POV: is taking zinc really doing anything???”",
      "alt": "Cover frame: Trish holds up a bottle of zinc supplements in her kitchen"},
@@ -211,7 +218,7 @@ PRODUCT_VIDEOS = [
      "note": "Unboxing-style demo: the stick pack, the box and the glass.",
      "alt": "Cover frame: Trish holds up a hydration drink stick pack beside its box"},
 ]
-HOME_VIDEO_IDS = ["7690644146540776734", "7689506559583472927", "7691470090906193182", "7689485389450497311"]
+HOME_VIDEO_IDS = ["7707473266457283854", "7690644146540776734", "7689506559583472927", "7691470090906193182"]
 
 # Not a product video: its caption is "#jesuschrist #christiantiktok #coffee"
 # (TikTok oEmbed, 2026-10-01). Shown on the portfolio in its own small

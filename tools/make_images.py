@@ -50,6 +50,7 @@ TIKTOK_IDS = [
     "7689131684888874271",
     "7690267187298290975",
     "7690955913506622750",
+    "7707473266457283854",  # 2026-12-10: from the video page's data (oEmbed has no thumbnail now)
 ]
 
 
