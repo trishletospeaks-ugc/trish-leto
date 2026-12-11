@@ -324,6 +324,6 @@ You don't need to be 22 and viral. You need a no list, samples, a setup, a portf
 
 Want the bigger case for our generation? Read my take on [older influencers](/blog/older-influencers/). If you'd like me to teach this to your group or event, check out my [speaking](/speaking/) page. And if you want to know who's behind all this sass, here's [more about me](/about/).
 
-Ready to make videos that actually stop the scroll? My GenX Content Survival Guide and my No B.S. ChatGPT Prompt Playbook are waiting for you.
+Ready to make videos that actually stop the scroll? My free Control the Scroll guide and my Control the Scroll Mini Course Bundle are waiting for you.
 
 [[CTA]]

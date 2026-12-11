@@ -131,11 +131,12 @@ INSTAGRAM_URL = "https://www.instagram.com/real_trish_leto/"
 FACEBOOK_URL = "https://www.facebook.com/trish.leto"
 STAN_URL = "https://stan.store/trishleto"
 
-# Read from her TikTok profile on 2026-10-01. Update both lines together.
-STATS_AS_OF = "October 2026"
+# Read from her TikTok profile on 2026-12-11 (the 1.1M video is unchanged from
+# 2026-10-01). Update both lines together.
+STATS_AS_OF = "December 2026"
 STATS = [
-    ("30.1K", "TikTok followers"),
-    ("178.8K", "TikTok likes"),
+    ("30K", "TikTok followers"),
+    ("179.9K", "TikTok likes"),
     ("1.1M", "views on one video"),
 ]
 
@@ -246,21 +247,25 @@ PACKAGES = [
      "sd": "Builds the website, sets up tracking and runs launch campaigns on Google, Meta or TikTok."},
 ]
 
-# Checked on her Stan store on 2026-10-01. The two guides are hers ("by
-# @trishleto"). "The Ultimate UGC Course" on her store is an AFFILIATE link to
-# @Megan_UGC's course, so it is labeled as a recommendation with a disclosure,
-# never as her own course.
+# Checked on her Stan store (stan.store/trishleto) on 2026-12-11. The two
+# October guides and the affiliate UGC course are gone from her store (both
+# guide pages return 404), so they are off the site too. Free items have no
+# page of their own on Stan (an email form on the store page), so they link to
+# the store. "creators" marks what the blog's "For creators" box lists.
 STAN_PRODUCTS = [
-    {"label": "On my Stan store", "title": "The GenX Content Survival Guide",
-     "text": "5 proven GenX video formulas that actually work.",
-     "url": STAN_URL + "/p/genx-content-survival-guide"},
-    {"label": "On my Stan store", "title": "The No B.S. ChatGPT Prompt Playbook",
-     "text": "Your business in a few prompts. Yes, REALLY!",
-     "url": STAN_URL + "/p/the-ultimate-guide-to-using-the-piggly-method"},
-    {"label": "A course I recommend", "title": "The Ultimate UGC Course",
-     "text": "A UGC course for creators 40+ by @Megan_UGC.",
-     "url": "https://stan.store/affiliates/364b4eae-b086-40f4-87f9-9c3fec9693c6",
-     "disclosure": "Affiliate link: I may earn a commission."},
+    {"label": "Free on my Stan store", "title": "Control the Scroll Free Guide",
+     "text": "Find your content in the conversations, fast.",
+     "url": STAN_URL, "cta": "Get the free guide", "creators": True},
+    {"label": "Free on my Stan store", "title": "The BUILD Prompt",
+     "text": "The free Claude prompt I use to build my digital products.",
+     "url": STAN_URL, "cta": "Get the free prompt", "creators": True},
+    {"label": "On my Stan store", "title": "Control the Scroll Mini Course Bundle",
+     "text": "Find what to post, in your buyer's own words.",
+     "url": STAN_URL + "/p/control-the-scroll-mini-course-bundle-e4w2jabd",
+     "cta": "Get the mini course", "creators": True},
+    {"label": "My faith merch", "title": "Good. Better. Best.",
+     "text": "Jesus carries through the mess. Tees and hoodies from my faith merch line.",
+     "url": "https://trish-leto-faith-merch.printify.me/", "cta": "Shop the merch"},
 ]
 
 NAV = [
@@ -1072,7 +1077,7 @@ ABOUT_STORY = f"""<p>I'm a VERY proud U.S. Navy veteran. I was a helicopter mech
 
 def stan_card(sp):
     note = f'<p class="small" style="margin-top:0.8rem">{esc(sp["disclosure"])}</p>' if sp.get("disclosure") else ""
-    link = "See the course" if sp.get("disclosure") else "Check it out"
+    link = sp.get("cta") or ("See the course" if sp.get("disclosure") else "Check it out")
     return f"""<div class="card">
   <span class="card-label">{esc(sp['label'])}</span>
   <h3>{esc(sp['title'])}</h3>
@@ -1134,10 +1139,10 @@ def about(p):
     <div class="section-head">
       <p class="kicker">For creators</p>
       <h2 id="learn-h">Want to make UGC yourself?</h2>
-      <p class="lede">Turn your doom scrolling into money rolling! My guides live on my Stan store, plus a UGC course I recommend.</p>
+      <p class="lede">Turn your doom scrolling into money rolling! My free guides and my mini course live on my Stan store.</p>
       <p>Free reads first: <a href="{p}blog/how-to-become-a-ugc-creator/">how to become a UGC creator over 40</a> and <a href="{p}blog/older-influencers/">why the grown-up lane is open</a>.</p>
     </div>
-    <div class="grid grid-3">{stan}</div>
+    <div class="grid grid-auto">{stan}</div>
     <div class="btn-row">{ext(STAN_URL, 'Visit my Stan store', 'btn btn-primary')}</div>
   </div>
 </section>
@@ -1988,7 +1993,7 @@ def video_block(ids, p):
 def post_cta(audience, p):
     if audience == "creators":
         guides = "".join(f"<li>{ext(sp['url'], '<strong>' + esc(sp['title']) + '</strong>')}: {esc(sp['text'])}</li>"
-                         for sp in STAN_PRODUCTS if not sp.get("disclosure"))
+                         for sp in STAN_PRODUCTS if sp.get("creators"))
         return f"""<aside class="post-cta band-ink" aria-label="Trish's guides for creators">
   <p class="post-cta-kicker">For creators</p>
   <p class="post-cta-h">Want my formulas? Grab my guides.</p>

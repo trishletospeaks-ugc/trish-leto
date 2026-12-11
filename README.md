@@ -21,7 +21,7 @@ Not indexed yet (`INDEXABLE = False`).
 | `/` | Who she is, proof numbers, formats and categories, how it works, recent product videos, packages, speaking, CTA |
 | `/work-with-me/` | Retainer vs per project, what you get, 5-step process, the four UGC + ads packages, what she won't do, FAQ |
 | `/portfolio/` | Stats, top performers, recent product videos with the FTC disclosure, a lifestyle and faith slot |
-| `/about/` | Her story, quick facts, packages note, her Stan store guides and a recommended course (affiliate link, disclosed) |
+| `/about/` | Her story, quick facts, packages note, her Stan store lineup (free guide, BUILD prompt, mini course) and her faith merch |
 | `/speaking/` | DOMINATE Summit (Oct 9, 2026), Military Creator Con, talk topics, booking checklist |
 | `/contact/` | Collab email, copy button, three pre-filled mailto paths, inquiry template. No third-party form. |
 | `/nil-consulting/` | NIL content and personal brand coaching for athletes and parents: what she helps with, what she does not do (not an agent or attorney), the rules in 60 seconds (cited), FAQ, mailto "NIL inquiry" template, latest NIL posts. Service, FAQPage and BreadcrumbList JSON-LD. Footer link only until `NIL_CONSULTING_CONFIRMED`. |
