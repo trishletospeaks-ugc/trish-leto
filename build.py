@@ -140,6 +140,12 @@ STATS = [
     ("1.1M", "views on one video"),
 ]
 
+# Her own words to Claude on 2026-12-10 (evening, Eastern): she hit #16 on
+# Trybe's Top 25 formats for Frøya Organics and sold over $1,700 in products in
+# one day. Shown under the stats band. Frøya is never called a client.
+RECENT_WIN = ("Latest win: on December 10, 2026, I hit #16 in Trybe's Top 25 formats "
+              "for Frøya Organics and sold over $1,700 in products in one day.")
+
 # Verified on spartanmedia.com/dominate/ on 2026-10-01. Times are local
 # (Eastern Daylight Time in October, so UTC-4). The organizer runs the Power
 # Track from 4:20 to 5:20 p.m. as "a series of quick-hitting three minute
@@ -419,6 +425,7 @@ def stats_band(heading_level="h2", heading="The numbers, so far"):
   <div class="wrap">
     <{heading_level} id="stats-h" class="sr-only">{esc(heading)}</{heading_level}>
     <ul class="stats">{items}</ul>
+    <p class="stats-note"><strong>{esc(RECENT_WIN)}</strong></p>
     <p class="stats-note">TikTok numbers as of {STATS_AS_OF}, from {ext(TIKTOK_URL, esc(TIKTOK_HANDLE))}.</p>
   </div>
 </section>"""
