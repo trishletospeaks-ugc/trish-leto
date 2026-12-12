@@ -281,7 +281,7 @@ STAN_PRODUCTS = [
 GIFT_ON = True
 GIFT_PRICE = "$100"
 GIFT_DATES = "On sale through December 24. Sessions can be booked through Valentine's Day, February 14."  # Trish, 2026-12-12
-GIFT_CHECKOUT_URL = ""  # the hidden Stan checkout link, once Trish publishes it
+GIFT_CHECKOUT_URL = "https://stan.store/trishleto/p/gift-business-hour"  # direct-link only, hidden from her storefront (2026-12-12)
 GIFT_PREVIEW = bool(os.environ.get("GIFT_PREVIEW"))
 
 NAV = [
@@ -1636,10 +1636,11 @@ GIFT_WHO = [
 ]
 
 GIFT_HOUR = [
-    ("Their idea, out loud", "What they sell, who buys it and why they're the one to sell it."),
-    ("The confusing parts, cleared up", "Where to sell, what to charge and how to land the first customers."),
-    ("Showing up online without the cringe", "What to post first, in their customers' own words."),
-    ("Their next steps", "They hang up knowing exactly what to do the week after."),
+    ("Pick the one idea they start first", "Baking, lawn care, pressure washing, a t-shirt brand or coaching."),
+    ("Name their first offer", "What they sell first and what to charge for it."),
+    ("Choose one place to sell", "One spot to start, so they're not spread thin on day one."),
+    ("Plan their first paying customer", "How they land that first sale."),
+    ("Leave with a written plan", "Their first 30 days, in writing, before we hang up."),
 ]
 
 
@@ -1684,7 +1685,7 @@ def gift(p):
       <p class="kicker">Holiday gift &middot; {GIFT_PRICE}</p>
       <h1>No idea what to get them? Give them the hour that brings their <span class="hl">business idea</span> to life.</h1>
       <p class="lede">You don't know their sweater size or their favorite candle. You do know they've had a business idea brewing for years. The sourdough. The lawn care. The tees they keep sketching at the kitchen table.</p>
-      <p>One hour with me, one on one, online. They walk in asking "where do I even start?" and walk out saying "oh my gosh, I'm starting a business."</p>
+      <p>One hour with me, one on one, online over Google Meet. They walk in asking "where do I even start?" and walk out saying "oh my gosh, I'm starting a business."</p>
       <div class="btn-row">
         {gift_buy_button()}
         <a class="btn btn-ghost" href="#veterans">How the Veteran gift works</a>
