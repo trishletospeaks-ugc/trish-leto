@@ -280,7 +280,7 @@ STAN_PRODUCTS = [
 # go live with a dead button. A preview build sets GIFT_PREVIEW=1 to see the page with a placeholder button.
 GIFT_ON = True
 GIFT_PRICE = "$100"
-GIFT_DATES = "On sale through December 24. Sessions are booked in January or February."  # Trish, 2026-12-12
+GIFT_DATES = "On sale through December 24. Sessions can be booked through Valentine's Day, February 14."  # Trish, 2026-12-12
 GIFT_CHECKOUT_URL = ""  # the hidden Stan checkout link, once Trish publishes it
 GIFT_PREVIEW = bool(os.environ.get("GIFT_PREVIEW"))
 
@@ -1736,7 +1736,7 @@ def gift(p):
     <ol class="gift-steps">
       <li>Buy the gift card here by December 24.</li>
       <li>Hand it to the person you're cheering for.</li>
-      <li>They book their hour with me in January or February and show up with their idea.</li>
+      <li>They book their hour with me any time through Valentine's Day and show up with their idea.</li>
     </ol>
     <div class="btn-row">{gift_buy_button("btn btn-primary")}</div>
     {gift_placeholder_note().replace('id="checkout-link-coming"', '')}
