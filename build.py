@@ -280,6 +280,7 @@ STAN_PRODUCTS = [
 # go live with a dead button. A preview build sets GIFT_PREVIEW=1 to see the page with a placeholder button.
 GIFT_ON = True
 GIFT_PRICE = "$100"
+GIFT_DATES = "On sale through December 24. Sessions are booked in January or February."  # Trish, 2026-12-12
 GIFT_CHECKOUT_URL = ""  # the hidden Stan checkout link, once Trish publishes it
 GIFT_PREVIEW = bool(os.environ.get("GIFT_PREVIEW"))
 
@@ -1665,7 +1666,7 @@ def home_gift_band(p):
     <div>
       <p class="kicker">Holiday gift</p>
       <h2 id="gift-home-h">No idea what to get them? Give them the hour that brings their business idea to life.</h2>
-      <p class="lede">Give them one hour with me. The first 5 gift cards sold each sponsor a free session for a Veteran starting a business.</p>
+      <p class="lede">Give them one hour with me. The first 5 gift cards sold each sponsor a free session for a Veteran starting a business. On sale through December 24.</p>
       <div class="btn-row"><a class="btn btn-primary" href="{p}gift/">See the gift card</a></div>
     </div>
   </div>
@@ -1688,6 +1689,7 @@ def gift(p):
         {gift_buy_button()}
         <a class="btn btn-ghost" href="#veterans">How the Veteran gift works</a>
       </div>
+      <p class="gift-dates">{esc(GIFT_DATES)}</p>
       {gift_placeholder_note()}
     </div>
     <div class="hero-photo gift-photo">
@@ -1732,9 +1734,9 @@ def gift(p):
     <p class="kicker">How it works</p>
     <h2 id="gift-how-h">Easier than wrapping a bike</h2>
     <ol class="gift-steps">
-      <li>Buy the gift card here.</li>
+      <li>Buy the gift card here by December 24.</li>
       <li>Hand it to the person you're cheering for.</li>
-      <li>They book their hour with me and show up with their idea.</li>
+      <li>They book their hour with me in January or February and show up with their idea.</li>
     </ol>
     <div class="btn-row">{gift_buy_button("btn btn-primary")}</div>
     {gift_placeholder_note().replace('id="checkout-link-coming"', '')}
