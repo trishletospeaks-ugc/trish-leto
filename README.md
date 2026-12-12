@@ -22,6 +22,7 @@ Not indexed yet (`INDEXABLE = False`).
 | `/work-with-me/` | Retainer vs per project, what you get, 5-step process, the four UGC + ads packages, what she won't do, FAQ |
 | `/portfolio/` | Stats, top performers, recent product videos with the FTC disclosure, a lifestyle and faith slot |
 | `/about/` | Her story, quick facts, packages note, her Stan store lineup (free guide, BUILD prompt, mini course) and her faith merch |
+| `/gift/` | Holiday gift card sales page (her 1-hour start-your-business strategy session, $100; first 5 sold each sponsor a free session for a Veteran). Behind `GIFT_ON`; the audit blocks a live build until `GIFT_CHECKOUT_URL` holds the hidden Stan checkout link. Home page shows a short gift band while `GIFT_ON` is True. |
 | `/speaking/` | DOMINATE Summit (Oct 9, 2026), Military Creator Con, talk topics, booking checklist |
 | `/contact/` | Collab email, copy button, three pre-filled mailto paths, inquiry template. No third-party form. |
 | `/nil-consulting/` | NIL content and personal brand coaching for athletes and parents: what she helps with, what she does not do (not an agent or attorney), the rules in 60 seconds (cited), FAQ, mailto "NIL inquiry" template, latest NIL posts. Service, FAQPage and BreadcrumbList JSON-LD. Footer link only until `NIL_CONSULTING_CONFIRMED`. |

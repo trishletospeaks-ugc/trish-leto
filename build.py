@@ -274,6 +274,15 @@ STAN_PRODUCTS = [
      "url": "https://trish-leto-faith-merch.printify.me/", "cta": "Shop the merch"},
 ]
 
+# Holiday gift card: sold ONLY here, not on her Stan store page (Trish, 2026-12-12). The Stan product stays
+# hidden and is just the checkout behind the button. GIFT_CHECKOUT_URL stays empty until Trish publishes that
+# hidden checkout; the audit fails a real build while GIFT_ON is True and the link is empty, so the page can't
+# go live with a dead button. A preview build sets GIFT_PREVIEW=1 to see the page with a placeholder button.
+GIFT_ON = True
+GIFT_PRICE = "$100"
+GIFT_CHECKOUT_URL = ""  # the hidden Stan checkout link, once Trish publishes it
+GIFT_PREVIEW = bool(os.environ.get("GIFT_PREVIEW"))
+
 NAV = [
     ("work-with-me/", "Work with me"),
     ("portfolio/", "Portfolio"),
@@ -754,7 +763,7 @@ def home(p):
 
 {stats_band()}
 
-<section class="section" aria-labelledby="make-h">
+{home_gift_band(p)}<section class="section" aria-labelledby="make-h">
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">What I make</p>
@@ -1598,6 +1607,141 @@ def home_blog(p):
 </section>"""
 
 
+ICON_GIFT = """<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+  <rect x="18" y="48" width="84" height="62" rx="8" fill="#c92c51"/>
+  <rect x="12" y="34" width="96" height="22" rx="6" fill="#a8213f"/>
+  <rect x="53" y="34" width="14" height="76" fill="#ffcf4d"/>
+  <path d="M60 34c-6-14-26-22-30-10-3 9 14 12 30 10z" fill="#ffcf4d"/>
+  <path d="M60 34c6-14 26-22 30-10 3 9-14 12-30 10z" fill="#ffcf4d"/>
+  <circle cx="60" cy="34" r="6" fill="#e0a800"/>
+</svg>"""
+
+ICON_HOLLY = """<svg viewBox="0 0 140 90" aria-hidden="true" focusable="false">
+  <path d="M70 52c-8-18-30-24-48-16 6 4 4 10 0 14 8 0 12 6 10 12 14-12 28-12 38-10z" fill="#2e7d4f"/>
+  <path d="M70 52c8-18 30-24 48-16-6 4-4 10 0 14-8 0-12 6-10 12-14-12-28-12-38-10z" fill="#24693f"/>
+  <circle cx="62" cy="56" r="8" fill="#c92c51"/>
+  <circle cx="78" cy="56" r="8" fill="#c92c51"/>
+  <circle cx="70" cy="66" r="8" fill="#a8213f"/>
+  <circle cx="60" cy="53" r="2.2" fill="#fff" opacity="0.7"/>
+  <circle cx="76" cy="53" r="2.2" fill="#fff" opacity="0.7"/>
+</svg>"""
+
+GIFT_WHO = [
+    ("The baker", "Knows every recipe cold. Stuck on what to charge, where to sell and the home kitchen rules."),
+    ("The gardener", "Has a yard full of cuttings and seedlings. Can't tell yet if it's a business or a hobby."),
+    ("The landscaper", "Has the truck and the mower. Needs those first customers and a way to get found in town."),
+    ("The t-shirt brand", "Has a folder full of designs. Lost between print on demand, ordering stock and what to post."),
+    ("The one the family scoffs at", "Watches other creators make it work, then hears \"that's cringe\" at dinner."),
+]
+
+GIFT_HOUR = [
+    ("Their idea, out loud", "What they sell, who buys it and why they're the one to sell it."),
+    ("The confusing parts, cleared up", "Where to sell, what to charge and how to land the first customers."),
+    ("Showing up online without the cringe", "What to post first, in their customers' own words."),
+    ("Their next steps", "They hang up knowing exactly what to do the week after."),
+]
+
+
+def gift_buy_button(cls="btn btn-sun"):
+    label = f"Buy the gift card, {GIFT_PRICE}"
+    if GIFT_CHECKOUT_URL:
+        return ext(GIFT_CHECKOUT_URL, label, cls)
+    return f'<a class="{cls}" href="#checkout-link-coming">{label}</a>'
+
+
+def gift_placeholder_note():
+    if GIFT_CHECKOUT_URL:
+        return ""
+    return ('<p class="gift-placeholder" id="checkout-link-coming">PREVIEW ONLY: the checkout link goes here '
+            'once the hidden Stan checkout is published.</p>')
+
+
+def home_gift_band(p):
+    if not GIFT_ON:
+        return ""
+    return f"""<section class="band-gift section" aria-labelledby="gift-home-h">
+  <div class="wrap gift-home">
+    <span class="gift-home-icon">{ICON_GIFT}</span>
+    <div>
+      <p class="kicker">Holiday gift</p>
+      <h2 id="gift-home-h">No idea what to get them? Give them the hour that brings their business idea to life.</h2>
+      <p class="lede">Give them one hour with me. The first 5 gift cards sold each sponsor a free session for a Veteran starting a business.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="{p}gift/">See the gift card</a></div>
+    </div>
+  </div>
+</section>
+
+"""
+
+
+def gift(p):
+    who = "".join(f'<div class="card"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in GIFT_WHO)
+    hour = "".join(f"<li><strong>{esc(t)}.</strong> {esc(d)}</li>" for t, d in GIFT_HOUR)
+    return f"""<section class="page-hero">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Holiday gift &middot; {GIFT_PRICE}</p>
+      <h1>No idea what to get them? Give them the hour that brings their <span class="hl">business idea</span> to life.</h1>
+      <p class="lede">You don't know their sweater size or their favorite candle. You do know they've had a business idea brewing for years. The sourdough. The lawn care. The tees they keep sketching at the kitchen table.</p>
+      <p>One hour with me, one on one, online. They walk in asking "where do I even start?" and walk out saying "oh my gosh, I'm starting a business."</p>
+      <div class="btn-row">
+        {gift_buy_button()}
+        <a class="btn btn-ghost" href="#veterans">How the Veteran gift works</a>
+      </div>
+      {gift_placeholder_note()}
+    </div>
+    <div class="hero-photo gift-photo">
+      <div class="frame">{img(p, "trish-coffee", [400, 640], "Trish Leto smiling over a pink coffee mug in her kitchen", "(min-width: 880px) 420px, 86vw", (640, 800), eager=True)}</div>
+      <span class="sticker sticker-gift">{ICON_GIFT}</span>
+      <span class="sticker sticker-holly">{ICON_HOLLY}</span>
+      <span class="sticker sticker-navy">{ICON_STAR}U.S. Navy veteran</span>
+    </div>
+  </div>
+</section>
+
+<section class="band-alt section" aria-labelledby="gift-who-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Who it's for</p>
+      <h2 id="gift-who-h">You already know who this is for</h2>
+      <p class="lede">They're not short on talent. They're stuck on the where, the how and the what do I post.</p>
+    </div>
+    <div class="grid grid-auto">{who}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="gift-hour-h">
+  <div class="wrap measure">
+    <p class="kicker">What the hour covers</p>
+    <h2 id="gift-hour-h">One hour. Idea to first steps.</h2>
+    <ul class="ticks">{hour}</ul>
+    <p style="margin-top:1.2rem">If they'd like, we open in prayer. God comes first in my business, and I'm happy to start there with them.</p>
+  </div>
+</section>
+
+<section class="band-coral section" id="veterans" aria-labelledby="gift-vet-h">
+  <div class="wrap measure center">
+    <p class="kicker">Buy one, give one</p>
+    <h2 id="gift-vet-h">The first 5 gift cards each sponsor a Veteran.</h2>
+    <p class="lede" style="margin-inline:auto">For each of the first 5 gift cards sold this season, I give a free strategy session to a Veteran who's starting a business. That's 5 Veterans, then it's done. I turned wrenches on Navy helicopters. Now I help my people build what's next.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="gift-how-h">
+  <div class="wrap measure">
+    <p class="kicker">How it works</p>
+    <h2 id="gift-how-h">Easier than wrapping a bike</h2>
+    <ol class="gift-steps">
+      <li>Buy the gift card here.</li>
+      <li>Hand it to the person you're cheering for.</li>
+      <li>They book their hour with me and show up with their idea.</li>
+    </ol>
+    <div class="btn-row">{gift_buy_button("btn btn-primary")}</div>
+    {gift_placeholder_note().replace('id="checkout-link-coming"', '')}
+  </div>
+</section>"""
+
+
 def not_found(p):
     return f"""<section class="section">
   <div class="wrap measure">
@@ -1653,6 +1797,10 @@ PAGES = [
      "description": "NIL consulting for student-athletes and parents in Florida: content, personal brand and FTC "
                     "disclosure coaching. Not an agent or attorney. No deal negotiation.",
      "schema": [nil_service, lambda: faq_node("nil-consulting/", nil_faqs(""))]},
+    {"slug": "gift/", "file": "gift/index.html", "crumb": "Holiday gift", "body": gift,
+     "title": "Holiday Gift: a Business Strategy Session | Trish Leto",
+     "description": "Give someone an hour with Trish Leto to start their online business. The first 5 gift "
+                    "cards each sponsor a free session for a Veteran starting a business."},
     {"slug": "404.html", "file": "404.html", "crumb": "Not found", "body": not_found,
      "title": "Page not found | Trish Leto",
      "description": "This page does not exist. Head back to Trish Leto's home page to see her UGC work and contact details.",
@@ -1663,6 +1811,8 @@ PAGES = [
 # bring it back: set the switch to True and move the posts back into content/blog/.
 if not NIL_CONSULTING_CONFIRMED:
     PAGES = [pg for pg in PAGES if pg["slug"] != "nil-consulting/"]
+if not GIFT_ON:
+    PAGES = [pg for pg in PAGES if pg["slug"] != "gift/"]
 
 
 # =============================================================================
@@ -2562,6 +2712,11 @@ def audit():
             t = t.replace('<span class="built-by">Website built by Simply Digital</span>', "")
             if re.search(r"simply\s*digital", t, re.I):
                 errors.append(f"{os.path.relpath(fp, ROOT)}: mentions Simply Digital outside the footer credit")
+
+    # The gift page must not go live with a placeholder button (Trish, 2026-12-12).
+    if GIFT_ON and not GIFT_CHECKOUT_URL:
+        msg = "GIFT_ON is True but GIFT_CHECKOUT_URL is empty: the gift card page has no checkout link yet"
+        (warnings if GIFT_PREVIEW else errors).append(msg)
 
     # NIL consulting is Eddie's pitch; Trish has not confirmed she offers it (2026-10-01).
     if nil_page_exists() and not NIL_CONSULTING_CONFIRMED:
