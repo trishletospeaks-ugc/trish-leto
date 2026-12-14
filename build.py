@@ -284,6 +284,13 @@ GIFT_DATES = "On sale through December 24. Sessions can be booked through Valent
 GIFT_CHECKOUT_URL = "https://stan.store/trishleto/p/gift-business-hour"  # direct-link only, hidden from her storefront (2026-12-12)
 GIFT_PREVIEW = bool(os.environ.get("GIFT_PREVIEW"))
 
+# Purpose Creators: her faith-led UGC coaching community, founding beta on Stan (Trish, 2026-12-14).
+# Shows on the home page until doors close; a rebuild after PURPOSE_CLOSES drops it.
+PURPOSE_URL = STAN_URL + "/p/purpose-creators-90-days-of-ugc-coaching"
+PURPOSE_CLOSES = datetime.date(2026, 12, 18)  # doors close Friday, Dec 18 at midnight ET
+PURPOSE_ON = TODAY <= PURPOSE_CLOSES
+PURPOSE_PROOF_AS_OF = "December 14, 2026"
+
 NAV = [
     ("work-with-me/", "Work with me"),
     ("portfolio/", "Portfolio"),
@@ -764,7 +771,7 @@ def home(p):
 
 {stats_band()}
 
-{home_gift_band(p)}<section class="section" aria-labelledby="make-h">
+{home_gift_band(p)}{home_purpose_band(p)}<section class="section" aria-labelledby="make-h">
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">What I make</p>
@@ -1675,6 +1682,34 @@ def home_gift_band(p):
 
 """
 
+
+
+def home_purpose_band(p):
+    if not PURPOSE_ON:
+        return ""
+    return f"""<section class="band-ink section" aria-labelledby="purpose-h">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Purpose Creators &middot; Founding beta</p>
+      <h2 id="purpose-h">One 42-second backyard video. No script. 65+ orders and over $7,700 in sales.</h2>
+      <p class="lede">You've run a career, a household, maybe a whole business. Purpose Creators is my faith-led coaching community for creators who want brands to see a business professional, and not one more person pressing record on a phone.</p>
+      <p>God first. Purpose always.</p>
+      <div class="btn-row">{ext(PURPOSE_URL, 'Join Purpose Creators', 'btn btn-sun')}</div>
+    </div>
+    <div>
+      <ul class="ticks" style="font-size:1.08rem">
+        <li>Find your buyer's real words before you film a single video.</li>
+        <li>Protect your account from bad brand scripts. If a script gets flagged, the strike lands on you.</li>
+        <li>The lessons and the community, yours for life.</li>
+        <li>Two live group coaching calls a month, plus surprise content audits, for your first 90 days.</li>
+      </ul>
+      <p style="margin-top:1.2rem"><strong>Founding seats:</strong> the first 5 are $397, then $647, then $897. The price never goes back down. Doors close Friday, December 18 at midnight ET.</p>
+      <p class="small" style="margin-top:0.8rem">Fr\u00f8ya numbers as of {PURPOSE_PROOF_AS_OF}. I can't promise income, and nobody honest can.</p>
+    </div>
+  </div>
+</section>
+
+"""
 
 def gift(p):
     who = "".join(f'<div class="card"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in GIFT_WHO)
