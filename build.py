@@ -253,6 +253,10 @@ PACKAGES = [
      "sd": "Builds the website, sets up tracking and runs launch campaigns on Google, Meta or TikTok."},
 ]
 
+# Her faith merch line, a Printify Pop-Up Store (checked live 2026-12-16). Linked from the home page
+# "Get merch" band (Trish, 2026-12-16) and the Stan products list.
+MERCH_URL = "https://trish-leto-faith-merch.printify.me/"
+
 # Checked on her Stan store (stan.store/trishleto) on 2026-12-11. The two
 # October guides and the affiliate UGC course are gone from her store (both
 # guide pages return 404), so they are off the site too. Free items have no
@@ -271,7 +275,7 @@ STAN_PRODUCTS = [
      "cta": "Get the mini course", "creators": True},
     {"label": "My faith merch", "title": "Good. Better. Best.",
      "text": "Jesus carries through the mess. Tees and hoodies from my faith merch line.",
-     "url": "https://trish-leto-faith-merch.printify.me/", "cta": "Shop the merch"},
+     "url": MERCH_URL, "cta": "Shop the merch"},
 ]
 
 # Holiday gift card: sold ONLY here, not on her Stan store page (Trish, 2026-12-12). The Stan product stays
@@ -771,7 +775,7 @@ def home(p):
 
 {stats_band()}
 
-{home_gift_band(p)}{home_purpose_band(p)}<section class="section" aria-labelledby="make-h">
+{home_gift_band(p)}{home_purpose_band(p)}{home_merch_band(p)}<section class="section" aria-labelledby="make-h">
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">What I make</p>
@@ -1682,6 +1686,19 @@ def home_gift_band(p):
 
 """
 
+
+
+def home_merch_band(p):
+    return f"""<section class="section" aria-labelledby="merch-h">
+  <div class="wrap">
+    <p class="kicker">Faith-based merch</p>
+    <h2 id="merch-h">Good. Better. Best. Jesus carries through the mess.</h2>
+    <p class="lede">My faith merch line is here. Tees and hoodies from a Navy vet, mom and believer who's been through the mess.</p>
+    <div class="btn-row">{ext(MERCH_URL, 'Get merch', 'btn btn-primary')}</div>
+  </div>
+</section>
+
+"""
 
 
 def home_purpose_band(p):
