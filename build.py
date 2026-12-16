@@ -1691,10 +1691,10 @@ def home_gift_band(p):
 def home_merch_band(p):
     return f"""<section class="section" aria-labelledby="merch-h">
   <div class="wrap">
-    <p class="kicker">Faith-based merch</p>
+    <p class="kicker">My merch</p>
     <h2 id="merch-h">Good. Better. Best. Jesus carries through the mess.</h2>
     <p class="lede">My faith merch line is here. Tees and hoodies from a Navy vet, mom and believer who's been through the mess.</p>
-    <div class="btn-row">{ext(MERCH_URL, 'Get merch', 'btn btn-primary')}</div>
+    <div class="btn-row">{ext(MERCH_URL, 'Faith-based merch', 'btn btn-primary')}</div>
   </div>
 </section>
 
