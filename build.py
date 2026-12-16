@@ -775,7 +775,7 @@ def home(p):
 
 {stats_band()}
 
-{home_gift_band(p)}{home_purpose_band(p)}{home_merch_band(p)}<section class="section" aria-labelledby="make-h">
+{home_gift_band(p)}{home_purpose_band(p)}{home_call_band(p)}{home_merch_band(p)}<section class="section" aria-labelledby="make-h">
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">What I make</p>
@@ -1686,6 +1686,22 @@ def home_gift_band(p):
 
 """
 
+
+
+DISCOVERY_CALL_URL = "https://stan.store/trishleto/p/free-15min-discovery-call-nr1u3bai"
+
+
+def home_call_band(p):
+    return f"""<section class="section" aria-labelledby="call-h">
+  <div class="wrap">
+    <p class="kicker">Free 15-minute call</p>
+    <h2 id="call-h">Stuck? Tell me where. I'll tell you your next move.</h2>
+    <p class="lede">15 minutes, free, one on one. Tuesdays, Wednesdays and Thursdays at 1 PM ET. Bring your questions.</p>
+    <div class="btn-row">{ext(DISCOVERY_CALL_URL, 'Book my free call', 'btn btn-primary')}</div>
+  </div>
+</section>
+
+"""
 
 
 def home_merch_band(p):
