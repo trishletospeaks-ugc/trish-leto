@@ -1731,7 +1731,7 @@ def home_purpose_band(p):
           <p>&ldquo;Once I implemented her PIGGLY&trade; Method, I started getting more views, engagement, and shares, which ultimately helped me gain more clients.&rdquo;</p>
           <p>&ldquo;Over time, my confidence in front of the camera grew.&rdquo;</p>
         </blockquote>
-        <figcaption class="small" style="margin-top:0.5rem">Grace Neiman, in real estate</figcaption>
+        <figcaption class="small" style="margin-top:0.5rem">Grace Neiman</figcaption>
       </figure>
       <p>God first. Purpose always.</p>
       <div class="btn-row">{ext(PURPOSE_URL, 'Join Purpose Creators', 'btn btn-sun')}</div>
