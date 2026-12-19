@@ -293,7 +293,6 @@ GIFT_PREVIEW = bool(os.environ.get("GIFT_PREVIEW"))
 PURPOSE_URL = STAN_URL + "/p/purpose-creators-90-days-of-ugc-coaching"
 PURPOSE_CLOSES = datetime.date(2026, 12, 18)  # doors close Friday, Dec 18 at midnight ET
 PURPOSE_ON = True  # kept up past Dec 18 while seats sell at $647 (Trish, 2026-12-19); set False when she says it comes down
-PURPOSE_PROOF_AS_OF = "December 14, 2026"
 
 NAV = [
     ("work-with-me/", "Work with me"),
@@ -1724,7 +1723,7 @@ def home_purpose_band(p):
   <div class="wrap split">
     <div>
       <p class="kicker">Purpose Creators &middot; Founding beta</p>
-      <h2 id="purpose-h">One 42-second backyard video. No script. 65+ orders and over $7,700 in sales.</h2>
+      <h2 id="purpose-h">One 42-second backyard video. No script.</h2>
       <p class="lede">You've run a career, a household, maybe a whole business. Purpose Creators is my faith-led coaching community for creators who want brands to see a business professional, and not one more person pressing record on a phone.</p>
       <p>God first. Purpose always.</p>
       <div class="btn-row">{ext(PURPOSE_URL, 'Join Purpose Creators', 'btn btn-sun')}</div>
@@ -1737,7 +1736,7 @@ def home_purpose_band(p):
         <li>Two live group coaching calls a month, plus surprise content audits, for your first 90 days.</li>
       </ul>
       <p style="margin-top:1.2rem"><strong>Founding seats:</strong> $647. The price never goes back down. Doors close Friday, December 18 at midnight ET.</p>
-      <p class="small" style="margin-top:0.8rem">Fr\u00f8ya numbers as of {PURPOSE_PROOF_AS_OF}. I can't promise income, and nobody honest can.</p>
+      <p class="small" style="margin-top:0.8rem">I can't promise income, and nobody honest can.</p>
     </div>
   </div>
 </section>
