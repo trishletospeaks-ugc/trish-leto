@@ -292,7 +292,7 @@ GIFT_PREVIEW = bool(os.environ.get("GIFT_PREVIEW"))
 # Shows on the home page until doors close; a rebuild after PURPOSE_CLOSES drops it.
 PURPOSE_URL = STAN_URL + "/p/purpose-creators-90-days-of-ugc-coaching"
 PURPOSE_CLOSES = datetime.date(2026, 12, 18)  # doors close Friday, Dec 18 at midnight ET
-PURPOSE_ON = TODAY <= PURPOSE_CLOSES
+PURPOSE_ON = True  # kept up past Dec 18 while seats sell at $647 (Trish, 2026-12-19); set False when she says it comes down
 PURPOSE_PROOF_AS_OF = "December 14, 2026"
 
 NAV = [
@@ -1736,7 +1736,7 @@ def home_purpose_band(p):
         <li>The lessons and the community, yours for life.</li>
         <li>Two live group coaching calls a month, plus surprise content audits, for your first 90 days.</li>
       </ul>
-      <p style="margin-top:1.2rem"><strong>Founding seats:</strong> the first 5 are $397, then $647, then $897. The price never goes back down. Doors close Friday, December 18 at midnight ET.</p>
+      <p style="margin-top:1.2rem"><strong>Founding seats:</strong> $647. The price never goes back down. Doors close Friday, December 18 at midnight ET.</p>
       <p class="small" style="margin-top:0.8rem">Fr\u00f8ya numbers as of {PURPOSE_PROOF_AS_OF}. I can't promise income, and nobody honest can.</p>
     </div>
   </div>
