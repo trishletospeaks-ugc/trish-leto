@@ -1695,7 +1695,7 @@ def home_call_band(p):
   <div class="wrap">
     <p class="kicker">Free 15-minute call</p>
     <h2 id="call-h">Stuck? Tell me where. I'll tell you your next move.</h2>
-    <p class="lede">15 minutes, free, one on one. Tuesdays, Wednesdays and Thursdays at 1 PM ET. Bring your questions.</p>
+    <p class="lede">15 minutes, free, one on one. Mondays at 11:30 AM, 12 PM and 3:30 PM ET, and Tuesdays, Wednesdays and Thursdays at 1 PM ET. Bring your questions.</p>
     <div class="btn-row">{ext(DISCOVERY_CALL_URL, 'Book my free call', 'btn btn-primary')}</div>
   </div>
 </section>
