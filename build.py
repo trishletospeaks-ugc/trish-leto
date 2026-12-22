@@ -1725,6 +1725,8 @@ def home_purpose_band(p):
       <p class="kicker">Purpose Creators &middot; Founding beta</p>
       <h2 id="purpose-h">One 42-second backyard video. No script.</h2>
       <p style="font-size:1.3rem;font-weight:700;margin-top:0.6rem">Stop chasing brands. Make content that sells, and they&rsquo;ll come find you.</p>
+      <p style="font-size:1.15rem;font-weight:700">Think like a buyer. Create like you mean it.</p>
+      <p>Purpose Creators teaches you to read what buyers already told you, and think like one before you hit record.</p>
       <p class="lede">You've run a career, a household, maybe a whole business. Purpose Creators is my faith-led coaching community for creators who want brands to see a business professional, and not one more person pressing record on a phone.</p>
       <figure style="margin:1.4rem 0;border-left:4px solid var(--sun);padding-left:1rem">
         <blockquote style="margin:0">
@@ -1744,7 +1746,7 @@ def home_purpose_band(p):
         <li>The lessons and the community, yours for life.</li>
         <li>Two live group coaching calls a month, plus surprise content audits, for your first 90 days.</li>
       </ul>
-      <p style="margin-top:1.2rem"><strong>Founding seats:</strong> $647. Limited to 6 spots, through midnight, December 24th</p>
+      <p style="margin-top:1.2rem"><strong>Founding seats:</strong> $647. Limited to 5 spots, through midnight, December 24th</p>
     </div>
   </div>
 </section>
