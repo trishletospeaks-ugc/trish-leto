@@ -1727,6 +1727,7 @@ def home_purpose_band(p):
       <p style="font-size:1.3rem;font-weight:700;margin-top:0.6rem">Stop chasing brands. Make content that sells, and they&rsquo;ll come find you.</p>
       <p style="font-size:1.15rem;font-weight:700">Think like a buyer. Create like you mean it.</p>
       <p>Purpose Creators teaches you to read what buyers already told you, and think like one before you hit record.</p>
+      <p>Purpose-filled, faith-led coaching for creators who pray before they press record.</p>
       <p class="lede">You've run a career, a household, maybe a whole business. Purpose Creators is my faith-led coaching community for creators who want brands to see a business professional, and not one more person pressing record on a phone.</p>
       <figure style="margin:1.4rem 0;border-left:4px solid var(--sun);padding-left:1rem">
         <blockquote style="margin:0">
