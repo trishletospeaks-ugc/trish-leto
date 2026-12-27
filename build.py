@@ -774,7 +774,7 @@ def home(p):
 
 {stats_band()}
 
-{home_gift_band(p)}{home_purpose_band(p)}{home_call_band(p)}{home_merch_band(p)}<section class="section" aria-labelledby="make-h">
+{home_bundle_band(p)}{home_gift_band(p)}{home_purpose_band(p)}{home_call_band(p)}{home_merch_band(p)}<section class="section" aria-labelledby="make-h">
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">What I make</p>
@@ -1685,6 +1685,28 @@ def home_gift_band(p):
 
 """
 
+
+
+def home_bundle_band(p):
+    # $17 bundle near the top of the home page (Trish, 2026-12-27: "my link for the $17 control the scroll
+    # bundle is located on my website towards the top"). Wording is only what's already approved: the
+    # STAN_PRODUCTS title/text and the Stan page's own "Show me for $17" button.
+    sp = next(x for x in STAN_PRODUCTS if x["title"] == "Control the Scroll Mini Course Bundle")
+    pic = img(p, "control-the-scroll-bundle", [640, 1280], "Everything in the Control the Scroll Mini Course Bundle",
+              "(min-width: 900px) 560px, 92vw", (1280, 720))
+    return f"""<section class="section" aria-labelledby="bundle-h">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">{esc(sp["label"])}</p>
+      <h2 id="bundle-h">{esc(sp["title"])}</h2>
+      <p class="lede">{esc(sp["text"])}</p>
+      <div class="btn-row">{ext(sp["url"], 'Show me for $17', 'btn btn-primary')}</div>
+    </div>
+    <div>{pic}</div>
+  </div>
+</section>
+
+"""
 
 
 DISCOVERY_CALL_URL = "https://stan.store/trishleto/p/free-15min-discovery-call-nr1u3bai"
