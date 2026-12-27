@@ -1771,7 +1771,7 @@ def home_purpose_band(p):
         <li>24 hours to grab a seat before doors open to everyone</li>
         <li>A waitlist-only Hook Teardown Live</li>
       </ul>
-      <p style="margin-top:1.2rem"><strong>Round 2 is capped at 10 seats.</strong></p>
+      <p style="margin-top:1.2rem"><strong>Round 2 is capped at 7 seats.</strong></p>
     </div>
   </div>
 </section>
