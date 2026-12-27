@@ -290,7 +290,7 @@ GIFT_PREVIEW = bool(os.environ.get("GIFT_PREVIEW"))
 
 # Purpose Creators: her faith-led UGC coaching community, founding beta on Stan (Trish, 2026-12-14).
 # Shows on the home page until doors close; a rebuild after PURPOSE_CLOSES drops it.
-PURPOSE_URL = STAN_URL + "/p/purpose-creators-90-days-of-ugc-coaching"
+PURPOSE_URL = STAN_URL  # Round 2 waitlist form is the 2nd card on her Stan store (Trish, 2026-12-27: "Yes, publish it")
 PURPOSE_CLOSES = datetime.date(2026, 12, 18)  # doors close Friday, Dec 18 at midnight ET
 PURPOSE_ON = True  # kept up past Dec 18 while seats sell at $647 (Trish, 2026-12-19); set False when she says it comes down
 
@@ -1751,32 +1751,27 @@ def home_purpose_band(p):
     return f"""<section class="band-ink section" aria-labelledby="purpose-h">
   <div class="wrap split">
     <div>
-      <p class="kicker">Purpose Creators &middot; Founding beta</p>
-      <h2 id="purpose-h">One 42-second backyard video. No script.</h2>
+      <p class="kicker">Purpose Creators &middot; Round 2 Waitlist</p>
+      <h2 id="purpose-h">Think like a buyer. Create like you mean it.</h2>
       <p style="font-size:1.3rem;font-weight:700;margin-top:0.6rem">Stop chasing brands. Make content that sells, and they&rsquo;ll come find you.</p>
-      <p style="font-size:1.15rem;font-weight:700">Think like a buyer. Create like you mean it.</p>
+      <p class="lede">The founding round closed December 24th. Doors open again Monday, January 11th, at $997, and the waitlist gets in first.</p>
       <p>Purpose Creators teaches you to read what buyers already told you, and think like one before you hit record.</p>
       <p>Purpose-filled, faith-led coaching for creators who pray before they press record.</p>
-      <p class="lede">You've run a career, a household, maybe a whole business. Purpose Creators is my faith-led coaching community for creators who want brands to see a business professional, and not one more person pressing record on a phone.</p>
-      <figure style="margin:1.4rem 0;border-left:4px solid var(--sun);padding-left:1rem">
-        <blockquote style="margin:0">
-          <p style="font-size:1.2rem;font-weight:700">&ldquo;Trish is someone who genuinely speaks life into you.&rdquo;</p>
-          <p>&ldquo;Once I implemented her PIGGLY&trade; Method, I started getting more views, engagement, and shares, which ultimately helped me gain more clients.&rdquo;</p>
-          <p>&ldquo;Over time, my confidence in front of the camera grew.&rdquo;</p>
-        </blockquote>
-        <figcaption class="small" style="margin-top:0.5rem">Grace Neiman</figcaption>
-      </figure>
-      <p>God first. Purpose always.</p>
-      <div class="btn-row">{ext(PURPOSE_URL, 'Join Purpose Creators', 'btn btn-sun')}</div>
+      <div class="btn-row">{ext(PURPOSE_URL, 'Save my spot', 'btn btn-sun')}</div>
     </div>
     <div>
+      <p><strong>What you get when you join:</strong></p>
       <ul class="ticks" style="font-size:1.08rem">
-        <li>Find your buyer's real words before you film a single video.</li>
-        <li>Protect your account from bad brand scripts. If a script gets flagged, the strike lands on you.</li>
-        <li>The lessons and the community, yours for life.</li>
-        <li>Two live group coaching calls a month, plus surprise content audits, for your first 90 days.</li>
+        <li>Lifetime access to the lessons and the Purpose Creators community</li>
+        <li>90 days of coaching: two live group calls a month</li>
+        <li>Surprise content audits on your real videos</li>
       </ul>
-      <p style="margin-top:1.2rem"><strong>Founding seats:</strong> $647. Limited to 5 spots, through midnight, December 24th</p>
+      <p style="margin-top:1.2rem"><strong>What the waitlist gets:</strong></p>
+      <ul class="ticks" style="font-size:1.08rem">
+        <li>24 hours to grab a seat before doors open to everyone</li>
+        <li>A waitlist-only Hook Teardown Live</li>
+      </ul>
+      <p style="margin-top:1.2rem"><strong>Round 2 is capped at 10 seats.</strong></p>
     </div>
   </div>
 </section>
