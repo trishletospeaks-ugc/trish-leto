@@ -1692,15 +1692,27 @@ DISCOVERY_CALL_URL = "https://stan.store/trishleto/p/free-15min-discovery-call-n
 
 def home_guide_band(p):
     # Very top of the home page (Trish, 2026-12-27: "Put control to scroll at the very top."). Heading approved
-    # on her call ("Start here. It's free."); title, line and button come from her Stan card and About page.
-    # The guide is the first card on her Stan store, so the button opens the store. The $17 bundle joins this
-    # spot only when she clears its line.
+    # on her call ("Start here. It's free."); guide title, line and button come from her Stan card and About page.
+    # The guide is the first card on her Stan store, so its button opens the store. The $17 bundle shares this
+    # one spot (her yes on the call, 2026-12-27), with the bundle line she approved word for word and the Stan
+    # page's own "Show me for $17" button. Bundle photo from the bundle task's branch.
+    sp = next(x for x in STAN_PRODUCTS if x["title"] == "Control the Scroll Mini Course Bundle")
+    pic = img(p, "control-the-scroll-bundle", [640, 1280], "Everything in the Control the Scroll Mini Course Bundle",
+              "(min-width: 900px) 560px, 92vw", (1280, 720))
     return f"""<section class="band-alt section" aria-labelledby="guide-h">
-  <div class="wrap">
-    <p class="kicker">Control The Scroll FREE Guide</p>
-    <h2 id="guide-h">Start here. It's free.</h2>
-    <p class="lede">Your next video is sitting in a stranger's comment section. This shows you where.</p>
-    <div class="btn-row">{ext(STAN_URL, 'Get the free guide', 'btn btn-primary')}</div>
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Control The Scroll FREE Guide</p>
+      <h2 id="guide-h">Start here. It's free.</h2>
+      <p class="lede">Your next video is sitting in a stranger's comment section. This shows you where.</p>
+      <div class="btn-row">{ext(STAN_URL, 'Get the free guide', 'btn btn-primary')}</div>
+    </div>
+    <div>
+      {pic}
+      <h3>Control the Scroll Mini Course Bundle &middot; $17</h3>
+      <p>Your UGC Format Prompt: pick from six angles, get a talking format you can film, then on-screen text after you film.</p>
+      <div class="btn-row">{ext(sp["url"], 'Show me for $17', 'btn btn-ghost')}</div>
+    </div>
   </div>
 </section>
 
