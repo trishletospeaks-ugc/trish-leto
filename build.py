@@ -282,7 +282,7 @@ STAN_PRODUCTS = [
 # hidden and is just the checkout behind the button. GIFT_CHECKOUT_URL stays empty until Trish publishes that
 # hidden checkout; the audit fails a real build while GIFT_ON is True and the link is empty, so the page can't
 # go live with a dead button. A preview build sets GIFT_PREVIEW=1 to see the page with a placeholder button.
-GIFT_ON = True
+GIFT_ON = False  # Trish, 2026-12-26: "TAKEOFF THE $100 GIFT CARD". Set True to bring the gift page and home band back.
 GIFT_PRICE = "$100"
 GIFT_DATES = "On sale through December 24. Sessions can be booked through Valentine's Day, February 14."  # Trish, 2026-12-12
 GIFT_CHECKOUT_URL = "https://stan.store/trishleto/p/gift-business-hour"  # direct-link only, hidden from her storefront (2026-12-12)
