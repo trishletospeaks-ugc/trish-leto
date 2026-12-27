@@ -749,7 +749,7 @@ def home(p):
     # Mobile order: words, then her photo (so her face is in the first
     # screen), then the buttons. On wide screens the photo sits to the right.
     # The partner badge lives in the packages band and the footer, not here.
-    return f"""<section class="hero">
+    return f"""{home_guide_band(p)}<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="kicker">Model &middot; Speaker &middot; Tampa, FL</p>
@@ -1688,6 +1688,23 @@ def home_gift_band(p):
 
 
 DISCOVERY_CALL_URL = "https://stan.store/trishleto/p/free-15min-discovery-call-nr1u3bai"
+
+
+def home_guide_band(p):
+    # Very top of the home page (Trish, 2026-12-27: "Put control to scroll at the very top."). Heading approved
+    # on her call ("Start here. It's free."); title, line and button come from her Stan card and About page.
+    # The guide is the first card on her Stan store, so the button opens the store. The $17 bundle joins this
+    # spot only when she clears its line.
+    return f"""<section class="band-alt section" aria-labelledby="guide-h">
+  <div class="wrap">
+    <p class="kicker">Control The Scroll FREE Guide</p>
+    <h2 id="guide-h">Start here. It's free.</h2>
+    <p class="lede">Your next video is sitting in a stranger's comment section. This shows you where.</p>
+    <div class="btn-row">{ext(STAN_URL, 'Get the free guide', 'btn btn-primary')}</div>
+  </div>
+</section>
+
+"""
 
 
 def home_call_band(p):
